@@ -47,9 +47,10 @@ class Util {
    * @returns {string} Output string.
    */
   static stripHTML(html) {
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    return div.textContent || div.innerText || '';
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.textContent;
   }
 
   /**
