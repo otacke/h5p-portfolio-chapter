@@ -12,6 +12,10 @@ class Util {
           continue;
         }
 
+        if (key === '__proto__' || key === 'constructor') {
+          continue; // Prevent prototype pollution
+        }
+
         // If both the first and i-th argument have a property with the
         // same key and both values are objects, merge the two objects.
         if (
